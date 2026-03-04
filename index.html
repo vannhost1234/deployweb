@@ -3,131 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exsport Cute Deploy ☁️</title>
+<title>Exsport Digital Deploy</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
 
+/* ===== GOOGLE FONT ===== */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap');
+
+/* ===== GLOBAL ===== */
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
 }
 
 body{
     height:100vh;
-    background: linear-gradient(135deg,#1e1e2f,#2a2a4f,#1b1b3a);
     display:flex;
     justify-content:center;
     align-items:center;
-    overflow:hidden;
+    background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#0f2027);
+    background-size:400% 400%;
+    animation: gradientMove 15s ease infinite;
+    font-family:'Poppins',sans-serif;
     color:white;
+    overflow:hidden;
 }
 
-/* Floating circles */
-.circle{
-    position:absolute;
-    border-radius:50%;
-    background:rgba(255,255,255,0.05);
-    animation:float 6s infinite ease-in-out;
+/* ===== ANIMATED BACKGROUND ===== */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
 }
-.circle:nth-child(1){width:150px;height:150px;top:10%;left:15%;}
-.circle:nth-child(2){width:200px;height:200px;bottom:10%;right:15%;animation-delay:2s;}
-.circle:nth-child(3){width:100px;height:100px;bottom:30%;left:40%;animation-delay:4s;}
+
+/* ===== GLOWING PARTICLES ===== */
+body::before, body::after{
+    content:'';
+    position:absolute;
+    width:300px;
+    height:300px;
+    background: radial-gradient(circle, rgba(0,255,255,0.4), transparent 70%);
+    filter: blur(80px);
+    animation: float 8s infinite ease-in-out alternate;
+}
+body::after{
+    right:-100px;
+    bottom:-100px;
+    background: radial-gradient(circle, rgba(255,0,255,0.4), transparent 70%);
+}
 
 @keyframes float{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-20px);}
-    100%{transform:translateY(0);}
+    from{transform:translateY(-20px);}
+    to{transform:translateY(20px);}
 }
 
-/* Card */
+/* ===== CARD ===== */
 .card{
-    background:rgba(255,255,255,0.07);
-    backdrop-filter:blur(15px);
-    padding:40px;
+    position:relative;
+    width:400px;
+    padding:45px;
     border-radius:25px;
-    width:350px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    box-shadow:
+        0 0 30px rgba(0,255,255,0.2),
+        0 0 60px rgba(0,255,255,0.1);
     text-align:center;
-    box-shadow:0 0 30px rgba(0,255,255,0.2);
-    animation:fadeIn 1s ease;
+    animation: fadeUp 1s ease;
 }
 
-@keyframes fadeIn{
-    from{opacity:0;transform:scale(0.9);}
-    to{opacity:1;transform:scale(1);}
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
 }
 
+/* ===== TITLE ===== */
 .card h1{
-    font-size:26px;
+    font-family:'Orbitron',sans-serif;
+    font-size:28px;
+    letter-spacing:2px;
     margin-bottom:10px;
-    color:#00ffff;
+    background:linear-gradient(90deg,#00ffff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
 }
 
 .card p{
     font-size:14px;
-    margin-bottom:25px;
     opacity:0.8;
+    margin-bottom:30px;
 }
 
-/* Inputs */
+/* ===== INPUT ===== */
 input{
     width:100%;
-    padding:12px;
-    margin-bottom:15px;
+    padding:14px;
+    margin-bottom:18px;
     border:none;
     border-radius:12px;
-    outline:none;
     background:rgba(255,255,255,0.1);
     color:white;
-}
-
-/* Button */
-button{
-    width:100%;
-    padding:12px;
-    border:none;
-    border-radius:20px;
-    background:linear-gradient(90deg,#00ffff,#00ff88);
-    color:black;
-    font-weight:600;
-    cursor:pointer;
+    font-size:14px;
     transition:0.3s;
 }
 
-button:hover{
-    transform:scale(1.05);
-    box-shadow:0 0 15px #00ffcc;
+input:focus{
+    outline:none;
+    box-shadow:0 0 10px #00ffff;
 }
 
-/* Footer */
+/* ===== BUTTON ===== */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    font-weight:600;
+    font-size:15px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00ffff,#00ff99);
+    color:black;
+    transition:0.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+button::before{
+    content:'';
+    position:absolute;
+    width:0;
+    height:100%;
+    left:0;
+    top:0;
+    background:linear-gradient(90deg,#ff00ff,#00ffff);
+    transition:0.4s;
+    z-index:-1;
+}
+
+button:hover{
+    color:white;
+    box-shadow:0 0 20px #00ffff;
+}
+
+button:hover::before{
+    width:100%;
+}
+
+/* ===== FOOTER ===== */
 .footer{
-    margin-top:20px;
+    margin-top:25px;
     font-size:12px;
     opacity:0.6;
+    letter-spacing:1px;
 }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:450px){
+    .card{
+        width:90%;
+        padding:30px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="circle"></div>
-<div class="circle"></div>
-<div class="circle"></div>
-
 <div class="card">
-    <h1>☁️ Cute Deploy</h1>
-    <p>Upload website kamu dan biarkan awan yang bekerja ✨</p>
+    <h1>EXSPORT DEPLOY</h1>
+    <p>Modern Digital Cloud Deployment System 2026</p>
 
     <form action="/deploy" method="POST" enctype="multipart/form-data">
-        <input type="text" name="name" placeholder="Nama Website kamu..." required>
+        <input type="text" name="name" placeholder="Nama Website..." required>
         <input type="file" name="htmlfile" accept=".html" required>
-        <button type="submit">Deploy Sekarang 🚀</button>
+        <button type="submit">Deploy Now 🚀</button>
     </form>
 
     <div class="footer">
-        © 2026 Exsport Cloud • Made with 💙
+        © 2026 Exsport Digital Cloud
     </div>
 </div>
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exsport Deploy</title>
+  <style>
+    body{
+      background:#0f0f0f;
+      color:white;
+      font-family:Arial;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+    .box{
+      background:#1c1c1c;
+      padding:30px;
+      border-radius:15px;
+      width:350px;
+      text-align:center;
+    }
+    input,button{
+      width:100%;
+      padding:10px;
+      margin-top:15px;
+      border-radius:8px;
+      border:none;
+    }
+    button{
+      background:#00ff88;
+      font-weight:bold;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Deploy to Vercel</h2>
+
+  <form action="/deploy" method="POST" enctype="multipart/form-data">
+    <input type="text" name="name" placeholder="Nama Website" required>
+    <input type="file" name="htmlfile" accept=".html" required>
+    <button type="submit">Deploy</button>
+  </form>
+
+</div>
+
+</body>
+</html>

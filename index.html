@@ -3,14 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exsport Digital Deploy</title>
+<title>Exsport Deploy System</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
 
-/* ===== GOOGLE FONT ===== */
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500&display=swap');
-
-/* ===== GLOBAL ===== */
 *{
     margin:0;
     padding:0;
@@ -24,78 +21,41 @@ body{
     align-items:center;
     background: linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#0f2027);
     background-size:400% 400%;
-    animation: gradientMove 15s ease infinite;
+    animation: gradientMove 12s ease infinite;
     font-family:'Poppins',sans-serif;
     color:white;
-    overflow:hidden;
 }
 
-/* ===== ANIMATED BACKGROUND ===== */
 @keyframes gradientMove{
     0%{background-position:0% 50%;}
     50%{background-position:100% 50%;}
     100%{background-position:0% 50%;}
 }
 
-/* ===== GLOWING PARTICLES ===== */
-body::before, body::after{
-    content:'';
-    position:absolute;
-    width:300px;
-    height:300px;
-    background: radial-gradient(circle, rgba(0,255,255,0.4), transparent 70%);
-    filter: blur(80px);
-    animation: float 8s infinite ease-in-out alternate;
-}
-body::after{
-    right:-100px;
-    bottom:-100px;
-    background: radial-gradient(circle, rgba(255,0,255,0.4), transparent 70%);
-}
-
-@keyframes float{
-    from{transform:translateY(-20px);}
-    to{transform:translateY(20px);}
-}
-
-/* ===== CARD ===== */
 .card{
-    position:relative;
     width:400px;
     padding:45px;
     border-radius:25px;
     background:rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px);
-    box-shadow:
-        0 0 30px rgba(0,255,255,0.2),
-        0 0 60px rgba(0,255,255,0.1);
+    backdrop-filter:blur(20px);
+    box-shadow:0 0 40px rgba(0,255,255,0.2);
     text-align:center;
-    animation: fadeUp 1s ease;
 }
 
-@keyframes fadeUp{
-    from{opacity:0;transform:translateY(30px);}
-    to{opacity:1;transform:translateY(0);}
-}
-
-/* ===== TITLE ===== */
-.card h1{
+h1{
     font-family:'Orbitron',sans-serif;
-    font-size:28px;
-    letter-spacing:2px;
-    margin-bottom:10px;
+    margin-bottom:15px;
     background:linear-gradient(90deg,#00ffff,#ff00ff);
     -webkit-background-clip:text;
     -webkit-text-fill-color:transparent;
 }
 
-.card p{
+p{
     font-size:14px;
+    margin-bottom:25px;
     opacity:0.8;
-    margin-bottom:30px;
 }
 
-/* ===== INPUT ===== */
 input{
     width:100%;
     padding:14px;
@@ -104,68 +64,84 @@ input{
     border-radius:12px;
     background:rgba(255,255,255,0.1);
     color:white;
-    font-size:14px;
-    transition:0.3s;
 }
 
-input:focus{
-    outline:none;
-    box-shadow:0 0 10px #00ffff;
-}
-
-/* ===== BUTTON ===== */
 button{
     width:100%;
     padding:14px;
     border:none;
     border-radius:30px;
-    font-weight:600;
-    font-size:15px;
-    cursor:pointer;
     background:linear-gradient(90deg,#00ffff,#00ff99);
     color:black;
-    transition:0.4s;
-    position:relative;
-    overflow:hidden;
-}
-
-button::before{
-    content:'';
-    position:absolute;
-    width:0;
-    height:100%;
-    left:0;
-    top:0;
-    background:linear-gradient(90deg,#ff00ff,#00ffff);
-    transition:0.4s;
-    z-index:-1;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
 }
 
 button:hover{
-    color:white;
+    transform:scale(1.05);
     box-shadow:0 0 20px #00ffff;
 }
 
-button:hover::before{
+/* ===== LOADING SCREEN ===== */
+.loading-screen{
+    position:fixed;
+    top:0;
+    left:0;
     width:100%;
+    height:100%;
+    background:#0f0c29;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    visibility:hidden;
+    opacity:0;
+    transition:0.3s;
 }
 
-/* ===== FOOTER ===== */
-.footer{
-    margin-top:25px;
-    font-size:12px;
-    opacity:0.6;
-    letter-spacing:1px;
+.loading-screen.active{
+    visibility:visible;
+    opacity:1;
 }
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:450px){
-    .card{
-        width:90%;
-        padding:30px;
-    }
+.loader-circle{
+    width:80px;
+    height:80px;
+    border:6px solid rgba(255,255,255,0.1);
+    border-top:6px solid #00ffff;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin-bottom:25px;
 }
 
+@keyframes spin{
+    100%{transform:rotate(360deg);}
+}
+
+.progress-bar{
+    width:250px;
+    height:8px;
+    background:rgba(255,255,255,0.1);
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:15px;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#00ffff,#ff00ff);
+    transition:width 0.3s;
+}
+
+.status-text{
+    margin-top:20px;
+    font-family:'Orbitron',sans-serif;
+    letter-spacing:2px;
+    font-size:14px;
+}
 </style>
 </head>
 
@@ -173,18 +149,59 @@ button:hover::before{
 
 <div class="card">
     <h1>EXSPORT DEPLOY</h1>
-    <p>Modern Digital Cloud Deployment System 2026</p>
+    <p>Deploy website kamu ke cloud 🚀</p>
 
-    <form action="/deploy" method="POST" enctype="multipart/form-data">
-        <input type="text" name="name" placeholder="Nama Website..." required>
-        <input type="file" name="htmlfile" accept=".html" required>
-        <button type="submit">Deploy Now 🚀</button>
+    <form id="deployForm">
+        <input type="text" placeholder="Nama Website..." required>
+        <input type="file" required>
+        <button type="submit">Deploy Now</button>
     </form>
+</div>
 
-    <div class="footer">
-        © 2026 Exsport Digital Cloud
+<!-- Loading Screen -->
+<div class="loading-screen" id="loading">
+    <div class="loader-circle"></div>
+    <div class="status-text" id="status">INITIALIZING...</div>
+    <div class="progress-bar">
+        <div class="progress" id="progress"></div>
     </div>
 </div>
+
+<script>
+const form = document.getElementById("deployForm");
+const loading = document.getElementById("loading");
+const progress = document.getElementById("progress");
+const statusText = document.getElementById("status");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    loading.classList.add("active");
+
+    let percent = 0;
+
+    const interval = setInterval(()=>{
+        percent += 5;
+        progress.style.width = percent + "%";
+
+        if(percent < 30){
+            statusText.innerText = "INITIALIZING SERVER...";
+        }else if(percent < 60){
+            statusText.innerText = "UPLOADING FILES...";
+        }else if(percent < 90){
+            statusText.innerText = "DEPLOYING PROJECT...";
+        }else{
+            statusText.innerText = "FINALIZING...";
+        }
+
+        if(percent >= 100){
+            clearInterval(interval);
+            statusText.innerText = "✅ DEPLOY SUCCESS!";
+        }
+
+    },150);
+});
+</script>
 
 </body>
 </html>
